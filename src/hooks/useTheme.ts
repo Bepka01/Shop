@@ -4,17 +4,19 @@ export type Theme = 'light' | 'dark'
 
 const THEME_KEY = 'forma-theme'
 
-export const useTheme = () => {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem(THEME_KEY) as Theme | null
-    if (saved === 'light' || saved === 'dark') {
-      return saved
-    }
+const getInitialTheme = (): Theme => {
+  const saved = localStorage.getItem(THEME_KEY) as Theme | null
+  if (saved === 'light' || saved === 'dark') {
+    return saved
+  }
 
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light'
-  })
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light'
+}
+
+export const useTheme = () => {
+  const [theme, setTheme] = useState<Theme>(getInitialTheme)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)

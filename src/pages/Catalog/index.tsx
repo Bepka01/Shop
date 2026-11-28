@@ -12,8 +12,8 @@ const Catalog: FC = () => {
   return (
     <div className={styles.page}>
       <h1>{t('header.catalog')}</h1>
-      <Products />
       <Categories />
+      <Products />
     </div>
   )
 }

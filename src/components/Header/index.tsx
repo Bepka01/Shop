@@ -8,11 +8,16 @@ import { Container } from '../ui/Container'
 import { Input } from '../ui/Input'
 import style from './style.module.scss'
 
+const NAV_LINKS = [
+  { to: '/', label: 'header.catalog' },
+  { to: '/about', label: 'header.about' },
+] as const
+
+const getNavLinkClass = ({ isActive }: { isActive: boolean }) =>
+  cn(style.navLink, { [style.active]: isActive })
+
 export const Header = () => {
   const { t } = useTranslation()
-
-  const getNavLinkClass = ({ isActive }: { isActive: boolean }) =>
-    cn(style.navLink, { [style.active]: isActive })
 
   return (
     <header className={style.header}>
@@ -21,12 +26,11 @@ export const Header = () => {
           Forma
         </Link>
         <nav className={style.nav}>
-          <NavLink to="/" end className={getNavLinkClass}>
-            {t('header.catalog')}
-          </NavLink>
-          <NavLink to="/about" className={getNavLinkClass}>
-            {t('header.about')}
-          </NavLink>
+          {NAV_LINKS.map(({ to, label }) => (
+            <NavLink key={to} to={to} className={getNavLinkClass}>
+              {t(label)}
+            </NavLink>
+          ))}
         </nav>
         <Input variant="search" placeholder={t('header.search')} />
         <div className={style.action}>
