@@ -1,6 +1,6 @@
-import { Container } from '@chakra-ui/react'
 import { useTranslation } from 'react-i18next'
 
+import { Container } from '../ui/Container'
 import style from './style.module.scss'
 
 export const Footer = () => {
