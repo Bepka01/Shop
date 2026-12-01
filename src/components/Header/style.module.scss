@@ -1,10 +1,5 @@
 @use '@/styles/variables.scss' as *;
 
-%flex-row {
-  display: flex;
-  align-items: center;
-}
-
 .header {
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border);
@@ -15,7 +10,8 @@
 }
 
 .inner {
-  @extend %flex-row;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: $spacing-lg;
   min-height: 92px;
@@ -34,12 +30,14 @@
 }
 
 .nav {
-  @extend %flex-row;
+  display: flex;
+  align-items: center;
   gap: $spacing-2xl;
 }
 
 .action {
-  @extend %flex-row;
+  display: flex;
+  align-items: center;
   gap: 20px;
 }
 
@@ -65,7 +63,8 @@
 }
 
 .bag {
-  @extend %flex-row;
+  display: flex;
+  align-items: center;
   justify-content: center;
   max-width: 170px;
   padding: 12px 44px;
