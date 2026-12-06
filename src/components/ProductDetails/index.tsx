@@ -1,11 +1,11 @@
 import { type FC, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { getProductById } from '@/api/products.ts'
+import { getProductById } from '@/api'
 import { useFetch } from '@/hooks/useFetch'
 import type { Product } from '@/types'
 
-import { RequestStatus } from '../RequestStatus/index.tsx'
+import { RequestStatus } from '../RequestStatus'
 
 interface Props {
   id: number

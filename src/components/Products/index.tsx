@@ -1,13 +1,13 @@
 import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { getProducts } from '@/api/products.ts'
+import { getProducts } from '@/api'
 import { useFetch } from '@/hooks/useFetch'
 import type { Product } from '@/types'
 
-import { ListRenderer } from '../ListRender/index.tsx'
-import { ProductList } from '../ProductList/index.tsx'
-import { RequestStatus } from '../RequestStatus/index.tsx'
+import { ListRenderer } from '../ListRender'
+import { ProductList } from '../ProductList'
+import { RequestStatus } from '../RequestStatus'
 
 export const Products: FC = () => {
   const {

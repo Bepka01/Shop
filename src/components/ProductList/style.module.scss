@@ -23,6 +23,11 @@
   flex-direction: column;
   min-width: 0;
 }
+.link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
 
 .imgBlock {
   width: 306px;

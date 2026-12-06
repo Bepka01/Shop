@@ -1,6 +1,7 @@
 import cn from 'classnames'
+import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink } from 'react-router-dom'
 
 import LanguageSwitcher from '../LanguageSwitcher'
 import { Theme } from '../Theme'
@@ -16,33 +17,43 @@ const NAV_LINKS = [
 const getNavLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(style.navLink, { [style.active]: isActive })
 
-export const Header = () => {
+export const Header: FC = () => {
   const { t } = useTranslation()
 
   return (
     <header className={style.header}>
       <Container className={style.inner}>
-        <Link className={style.logo} to="/">
-          Forma
-        </Link>
-        <nav className={style.nav}>
-          {NAV_LINKS.map(({ to, label }) => (
-            <NavLink key={to} to={to} className={getNavLinkClass}>
-              {t(label)}
-            </NavLink>
-          ))}
-        </nav>
-        <Input variant="search" placeholder={t('header.search')} />
-        <div className={style.action}>
-          <LanguageSwitcher />
+        <div className={style.topRow}>
+          <Link className={style.logo} to="/">
+            Forma
+          </Link>
 
-          <Theme />
-          <NavLink to="/login" className={getNavLinkClass}>
-            {t('header.login')}
-          </NavLink>
+          <nav className={style.nav} aria-label="Main navigation">
+            {NAV_LINKS.map(({ to, label }) => (
+              <NavLink key={to} to={to} className={getNavLinkClass}>
+                {t(label)}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className={style.search}>
+            <Input variant="search" placeholder={t('header.search')} />
+          </div>
+
           <Link className={style.bag} to="/cart">
             {t('header.cart')} · 0
           </Link>
+        </div>
+
+        <div className={style.bottomRow}>
+          <div className={style.controls}>
+            <LanguageSwitcher />
+            <Theme />
+          </div>
+
+          <NavLink to="/login" className={getNavLinkClass}>
+            {t('header.login')}
+          </NavLink>
         </div>
       </Container>
     </header>

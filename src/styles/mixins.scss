@@ -11,3 +11,12 @@
     @content;
   }
 }
+
+@mixin flex-row($justify: null) {
+  display: flex;
+  align-items: center;
+
+  @if $justify != null {
+    justify-content: $justify;
+  }
+}

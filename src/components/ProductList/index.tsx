@@ -1,3 +1,6 @@
+import type { FC } from 'react'
+import { Link } from 'react-router-dom'
+
 import style from './style.module.scss'
 
 interface Item {
@@ -15,24 +18,26 @@ interface ProductListProps {
   items: Item[]
 }
 
-export const ProductList = ({ items }: ProductListProps) => {
+export const ProductList: FC<ProductListProps> = ({ items }) => {
   return (
     <ul className={style.list}>
       {items.map((item) => (
         <li key={item.id} className={style.card}>
-          <div className={style.imgBlock}>
-            <img className={style.img} src={item.image} alt={item.title} />
-          </div>
+          <Link className={style.link} to={`/products/${item.id}`}>
+            <div className={style.imgBlock}>
+              <img className={style.img} src={item.image} alt={item.title} />
+            </div>
 
-          <p className={style.title}>{item.title}</p>
+            <p className={style.title}>{item.title}</p>
 
-          <span className={style.rating}>
-            {item.rating.rate} · {item.rating.count} ratings
-          </span>
+            <span className={style.rating}>
+              {item.rating.rate} · {item.rating.count} ratings
+            </span>
 
-          <div className={style.price}>
-            ${item.price} <span>+</span>
-          </div>
+            <div className={style.price}>
+              ${item.price} <span>+</span>
+            </div>
+          </Link>
         </li>
       ))}
     </ul>

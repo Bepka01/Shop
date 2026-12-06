@@ -2,7 +2,7 @@ import type { FC } from 'react'
 import { Route, Routes } from 'react-router-dom'
 
 import { Layout } from '@/components/Layout'
-import { Cart, Catalog, Login, NotFound, ProductCard } from '@/pages'
+import { About, Cart, Catalog, Login, NotFound, ProductCard } from '@/pages'
 
 import { ROUTES } from './routes'
 
@@ -11,6 +11,7 @@ const AppRoutes: FC = () => {
     <Routes>
       <Route element={<Layout />}>
         <Route path={ROUTES.CATALOG} element={<Catalog />} />
+        <Route path={ROUTES.ABOUT} element={<About />} />
         <Route path={ROUTES.CART} element={<Cart />} />
         <Route path={ROUTES.LOGIN} element={<Login />} />
         <Route path={ROUTES.PRODUCT} element={<ProductCard />} />
