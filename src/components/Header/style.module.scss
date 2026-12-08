@@ -1,6 +1,24 @@
 @use '@/styles/variables.scss' as *;
 @use '@/styles/mixins.scss' as *;
 
+$header-min-height: 92px;
+$header-action-gap: 20px;
+$header-action-gap-tablet: 10px;
+$header-bag-height: 38px;
+$header-bag-max-width: 170px;
+$header-bag-padding: 0 24px;
+$header-bag-padding-tablet: 0 14px;
+$header-bag-padding-mobile: 0 12px;
+$header-bag-radius: 19px;
+$header-mobile-padding-y: 18px;
+$header-mobile-padding-x: 20px;
+$header-mobile-gap: 12px;
+$header-search-min-tablet: 120px;
+$header-search-max-mobile: 160px;
+$header-search-max-tablet: 170px;
+$header-search-max-mobile-wide: 240px;
+$header-search-max-desktop: 260px;
+
 .header {
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border);
