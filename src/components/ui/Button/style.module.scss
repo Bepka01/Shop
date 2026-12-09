@@ -27,7 +27,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid $light-accent;
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
@@ -49,8 +49,8 @@
 
 .primary {
   max-width: 305px;
-  background-color: $light-accent;
-  color: $light-on-accent;
+  background-color: var(--accent);
+  color: var(--on-accent);
 
   &:hover:not(:disabled) {
     filter: brightness(1.15);
@@ -59,8 +59,8 @@
 
 .secondary {
   max-width: 430px;
-  background-color: $dark-accent;
-  color: $dark-on-accent;
+  background-color: var(--secondary);
+  color: var(--on-secondary);
   font-weight: 700;
 
   &:hover:not(:disabled) {
