@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { getCategories } from '@/api/products.ts'
+import { getCategories } from '@/api'
 import { useFetch } from '@/hooks/useFetch'
 
 import { ListRenderer } from '../ListRender/index.tsx'

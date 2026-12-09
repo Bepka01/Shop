@@ -4,4 +4,5 @@ export const ROUTES = {
   CART: '/cart',
   LOGIN: '/login',
   NOT_FOUND: '*',
+  ABOUT: '/about',
 }

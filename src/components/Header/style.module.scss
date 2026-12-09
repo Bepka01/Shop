@@ -1,9 +1,23 @@
 @use '@/styles/variables.scss' as *;
+@use '@/styles/mixins.scss' as *;
 
-%flex-row {
-  display: flex;
-  align-items: center;
-}
+$header-min-height: 92px;
+$header-action-gap: 20px;
+$header-action-gap-tablet: 10px;
+$header-bag-height: 38px;
+$header-bag-max-width: 170px;
+$header-bag-padding: 0 24px;
+$header-bag-padding-tablet: 0 14px;
+$header-bag-padding-mobile: 0 12px;
+$header-bag-radius: 19px;
+$header-mobile-padding-y: 18px;
+$header-mobile-padding-x: 20px;
+$header-mobile-gap: 12px;
+$header-search-min-tablet: 120px;
+$header-search-max-mobile: 160px;
+$header-search-max-tablet: 170px;
+$header-search-max-mobile-wide: 240px;
+$header-search-max-desktop: 260px;
 
 .header {
   background-color: var(--bg-surface);
@@ -15,62 +29,111 @@
 }
 
 .inner {
-  @extend %flex-row;
-  justify-content: space-between;
+  @include flex-row(space-between);
   gap: $spacing-lg;
-  min-height: 92px;
-  padding: $spacing-lg 0;
+  min-height: $header-min-height;
+  padding-top: $spacing-lg;
+  padding-bottom: $spacing-lg;
+
+  @media (max-width: 1100px) {
+    gap: $spacing-md;
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: auto;
+    gap: $spacing-md;
+    padding: $header-mobile-padding-y $header-mobile-padding-x;
+  }
+}
+
+.topRow {
+  display: contents;
+
+  @media (max-width: 768px) {
+    @include flex-row(space-between);
+    flex-wrap: nowrap;
+    gap: $header-mobile-gap;
+    width: 100%;
+    min-width: 0;
+  }
 }
 
 .logo {
+  flex-shrink: 0;
   font-family: $font-family;
-  font-size: 34px;
+  font-size: $font-size-logo-desktop;
   font-weight: 700;
   line-height: 1;
   color: var(--accent);
   text-decoration: none;
   text-transform: lowercase;
   transition: color $transition-fast;
-}
 
-.nav {
-  @extend %flex-row;
-  gap: $spacing-2xl;
-}
-
-.action {
-  @extend %flex-row;
-  gap: 20px;
-}
-
-.navLink {
-  font-family: $font-family;
-  font-size: $font-size-body;
-  font-weight: 400;
-  color: var(--text-muted);
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    color $transition-fast,
-    font-weight $transition-fast;
-
-  &:hover {
-    color: var(--text-primary);
+  @media (max-width: 768px) {
+    font-size: $font-size-logo-mobile;
   }
 }
 
-.active {
-  color: var(--text-primary);
-  font-weight: 700;
+.nav {
+  @include flex-row;
+  gap: $spacing-2xl;
+  flex-shrink: 0;
+
+  @media (max-width: 1150px) {
+    gap: $spacing-md;
+  }
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.search {
+  min-width: 0;
+  flex: 1 1 $header-search-max-desktop;
+  max-width: $header-search-max-desktop;
+
+  :global(div),
+  :global(label),
+  :global(input) {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  @media (max-width: 1150px) {
+    flex: 1 1 $header-search-min-tablet;
+    max-width: $header-search-max-tablet;
+  }
+
+  @media (max-width: 768px) {
+    flex: 1 1 auto;
+    max-width: $header-search-max-mobile;
+    margin-left: auto;
+
+    @media (min-width: 480px) {
+      max-width: $header-search-max-mobile-wide;
+    }
+
+    :global(div),
+    :global(label),
+    :global(input) {
+      width: 100%;
+    }
+  }
 }
 
 .bag {
-  @extend %flex-row;
-  justify-content: center;
-  max-width: 170px;
-  padding: 12px 44px;
+  @include flex-row(center);
+  flex-shrink: 0;
+  height: $header-bag-height;
+  max-width: $header-bag-max-width;
+  padding: $header-bag-padding;
   border: 1px solid var(--border);
-  border-radius: $radius-xl;
+  border-radius: $header-bag-radius;
   font-family: $font-family;
   font-size: $font-size-body;
   color: var(--text-primary);
@@ -83,4 +146,58 @@
   &:hover {
     border-color: var(--accent);
   }
+
+  @media (max-width: 1150px) {
+    padding: $header-bag-padding-tablet;
+  }
+
+  @media (max-width: 768px) {
+    padding: $header-bag-padding-mobile;
+  }
+}
+
+.bottomRow {
+  display: contents;
+
+  @media (max-width: 768px) {
+    @include flex-row(space-between);
+    flex-wrap: nowrap;
+    gap: $header-mobile-gap;
+    width: 100%;
+  }
+}
+
+.controls {
+  @include flex-row;
+  flex-wrap: nowrap;
+  gap: $header-action-gap;
+  flex-shrink: 0;
+
+  @media (max-width: 1150px) {
+    gap: $header-action-gap-tablet;
+  }
+
+  @media (max-width: 768px) {
+    gap: $header-mobile-gap;
+  }
+}
+
+.navLink {
+  font-family: $font-family;
+  font-size: $font-size-body;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+}
+
+.active {
+  color: var(--text-primary);
+  font-weight: 700;
 }

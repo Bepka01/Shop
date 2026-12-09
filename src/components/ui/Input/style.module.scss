@@ -9,8 +9,8 @@
 }
 
 .search {
-  width: 260px;
-  max-width: 260px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .input {
@@ -36,7 +36,8 @@
     border-color: var(--text-muted);
   }
 
-  &:focus {
+  &:focus,
+  &:focus-visible {
     border-color: var(--accent);
   }
 
@@ -52,23 +53,25 @@
 }
 
 .input_search {
-  border: none;
+  border: 1px solid transparent;
   background-color: var(--bg-canvas);
   font-size: 14px;
 
   &:hover:not(:disabled) {
-    border: none;
+    border-color: var(--border);
   }
 
-  &:focus {
-    border: none;
+  &:focus,
+  &:focus-visible {
+    border-color: var(--accent);
   }
 }
 
 .inputError {
   border-color: var(--error);
 
-  &:focus {
+  &:focus,
+  &:focus-visible {
     border-color: var(--error);
   }
 }

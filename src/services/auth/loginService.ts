@@ -1,5 +1,4 @@
-import { generalRequest } from '@/api'
-import { getApiErrorType } from '@/api/errors'
+import { generalRequest, getApiErrorType } from '@/api'
 import type { AuthResponse, IDataResponse, LoginCredentials } from '@/types'
 
 export const login = async (

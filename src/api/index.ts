@@ -1,4 +1,5 @@
-export { generalRequest } from './client'
+export { api, generalRequest } from './client'
+export { getApiErrorType } from './errors'
 export {
   getCategories,
   getProductById,

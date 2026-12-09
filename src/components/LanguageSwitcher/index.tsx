@@ -1,16 +1,18 @@
 import cn from 'classnames'
+import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import style from './style.module.scss'
 
 const LANGUAGES = ['en', 'ru'] as const
+type Language = (typeof LANGUAGES)[number]
 
-export const LanguageSwitcher = () => {
+export const LanguageSwitcher: FC = () => {
   const { i18n } = useTranslation()
 
-  const currentLang = i18n.language.startsWith('en') ? 'en' : 'ru'
+  const currentLang: Language = i18n.language.startsWith('en') ? 'en' : 'ru'
 
-  const handleLanguageChange = (lang: 'en' | 'ru') => {
+  const handleLanguageChange = (lang: Language) => {
     if (lang !== currentLang) {
       i18n.changeLanguage(lang)
     }

@@ -26,7 +26,21 @@ Replace `<repository-url>` with the repository URL.
 npm install
 ```
 
-### 3. Start the development server
+### 3. Configure environment
+
+Copy `.env.example` to `.env` and set `VITE_API_BASE_URL` if needed:
+
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+### 4. Start the development server
 
 ```bash
 npm run dev
@@ -64,7 +78,6 @@ Project-specific VS Code settings are stored in `.vscode/`.
 - TypeScript
 - Vite
 - React Router
-- Chakra UI
 - SCSS
 - i18next
 - Axios
@@ -86,7 +99,6 @@ src/
 ├── hooks/        # Custom React hooks
 ├── i18n/         # Internationalization and translation files
 ├── pages/        # Application pages
-├── provider/     # React context providers
 ├── stores/       # Global state management with Zustand
 ├── styles/       # Global styles, variables, mixins, and reset
 ├── types/        # Shared TypeScript types

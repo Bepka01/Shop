@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
-import { getApiErrorType } from '@/api/errors'
+import { getApiErrorType } from '@/api'
 import type { ApiErrorType } from '@/types'
 
 export const useFetch = <T>(requestFn: () => Promise<T>) => {
