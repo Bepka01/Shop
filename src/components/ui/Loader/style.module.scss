@@ -18,8 +18,8 @@
   display: inline-block;
   border-radius: 50%;
   border-style: solid;
-  border-color: $light-border;
-  border-top-color: $light-accent;
+  border-color: var(--border);
+  border-top-color: var(--accent);
   animation: spin 0.75s linear infinite;
 }
 
@@ -44,7 +44,7 @@
 .label {
   font-family: $font-family;
   font-size: $font-size-caption;
-  color: $light-muted;
+  color: var(--text-muted);
 }
 
 @keyframes spin {

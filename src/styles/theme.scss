@@ -10,6 +10,8 @@
   --accent: #{$light-accent};
   --accent-hover: #{$light-accent-hover};
   --on-accent: #{$light-on-accent};
+  --secondary: #{$light-green};
+  --on-secondary: #{$light-accent};
   --border: #{$light-border};
   --error: #{$light-error};
 }
@@ -24,6 +26,8 @@
   --accent: #{$dark-accent};
   --accent-hover: #{$dark-accent-hover};
   --on-accent: #{$dark-on-accent};
+  --secondary: #{$dark-accent};
+  --on-secondary: #{$dark-on-accent};
   --border: #{$dark-border};
   --error: #{$dark-error};
 }

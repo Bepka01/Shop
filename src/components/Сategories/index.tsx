@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { getCategories } from '@/api'
 import { useFetch } from '@/hooks/useFetch'
 
-import { ListRenderer } from '../ListRender/index.tsx'
-import { RequestStatus } from '../RequestStatus/index.tsx'
+import { RequestBoundary } from '../RequestBoundary'
 import style from './style.module.scss'
 
 export const Categories: FC = () => {
@@ -18,21 +17,22 @@ export const Categories: FC = () => {
   } = useFetch<string[]>(getCategories)
 
   return (
-    <>
-      <RequestStatus error={error} loading={loading} onRetry={refetch} />
-      {!loading && !error && (
-        <ListRenderer data={categories} emptyText={t('common.empty')}>
-          {(items) => (
-            <div className={style.categoriesList}>
-              {items.map((category) => (
-                <p className={style.category} key={category}>
-                  {t(`categories.${category}`)}
-                </p>
-              ))}
-            </div>
-          )}
-        </ListRenderer>
+    <RequestBoundary
+      loading={loading}
+      error={error}
+      onRetry={refetch}
+      data={categories}
+      emptyText={t('common.empty')}
+    >
+      {(items) => (
+        <div className={style.categoriesList}>
+          {items.map((category) => (
+            <p className={style.category} key={category}>
+              {t(`categories.${category}`)}
+            </p>
+          ))}
+        </div>
       )}
-    </>
+    </RequestBoundary>
   )
 }
