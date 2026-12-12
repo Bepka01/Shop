@@ -5,21 +5,13 @@
 }
 
 .inner {
-  border-top: 1px solid $light-border;
+  border-top: 1px solid var(--border);
   padding-top: $spacing-lg;
   padding-bottom: $spacing-lg;
-
-  :global([data-theme='dark']) & {
-    border-top-color: $dark-border;
-  }
 }
 
 .brand {
   display: block;
   font-size: $font-size-caption;
-  color: $light-muted;
-
-  :global([data-theme='dark']) & {
-    color: $dark-muted;
-  }
+  color: var(--text-muted);
 }

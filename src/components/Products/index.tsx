@@ -5,9 +5,8 @@ import { getProducts } from '@/api'
 import { useFetch } from '@/hooks/useFetch'
 import type { Product } from '@/types'
 
-import { ListRenderer } from '../ListRender'
 import { ProductList } from '../ProductList'
-import { RequestStatus } from '../RequestStatus'
+import { RequestBoundary } from '../RequestBoundary'
 
 export const Products: FC = () => {
   const {
@@ -20,14 +19,14 @@ export const Products: FC = () => {
   const { t } = useTranslation()
 
   return (
-    <>
-      <RequestStatus error={error} loading={loading} onRetry={refetch} />
-
-      {!loading && !error && (
-        <ListRenderer data={products} emptyText={t('common.empty')}>
-          {(items) => <ProductList items={items} />}
-        </ListRenderer>
-      )}
-    </>
+    <RequestBoundary
+      loading={loading}
+      error={error}
+      onRetry={refetch}
+      data={products}
+      emptyText={t('catalog.empty')}
+    >
+      {(items) => <ProductList items={items} />}
+    </RequestBoundary>
   )
 }

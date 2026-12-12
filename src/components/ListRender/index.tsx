@@ -1,4 +1,7 @@
-import type { ReactNode } from 'react'
+import { isValidElement, type ReactElement, type ReactNode } from 'react'
+
+import { EmptyState } from '../ui/EmptyState'
+import style from './style.module.scss'
 
 interface Props<T> {
   data: T[] | null
@@ -6,8 +9,34 @@ interface Props<T> {
   children: (items: T[]) => ReactNode
 }
 
-export const ListRenderer = <T,>({ data, emptyText, children }: Props<T>) => {
+type GenericListRenderer = <T>(props: Props<T>) => ReactElement | null
+
+export const ListRenderer: GenericListRenderer = <T,>({
+  data,
+  emptyText,
+  children,
+}: Props<T>): ReactElement | null => {
   if (!data) return null
-  if (data.length === 0) return <p>{emptyText}</p>
+
+  if (data.length === 0) {
+    if (typeof emptyText === 'string' || emptyText == null) {
+      return (
+        <div className={style.empty}>
+          <EmptyState title={emptyText ?? undefined} />
+        </div>
+      )
+    }
+
+    if (typeof emptyText === 'boolean') {
+      return null
+    }
+
+    if (isValidElement(emptyText) || Array.isArray(emptyText)) {
+      return <div className={style.empty}>{emptyText}</div>
+    }
+
+    return <div className={style.empty}>{emptyText}</div>
+  }
+
   return <>{children(data)}</>
 }
