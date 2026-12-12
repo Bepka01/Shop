@@ -29,6 +29,7 @@
   flex-direction: column;
   min-width: 0;
 }
+
 .link {
   display: block;
   color: inherit;
@@ -54,6 +55,12 @@
   object-fit: contain;
 }
 
+.imgFallback {
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
 .title {
   margin: 0 0 4px;
   line-height: 1.4;
@@ -64,14 +71,39 @@
 }
 
 .rating {
+  display: block;
   margin-bottom: 8px;
   color: var(--text-muted);
 }
 
-.price {
+.footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: var(--text-primary);
+  gap: $spacing-sm;
   width: 100%;
+  margin-top: auto;
+}
+
+.price {
+  color: var(--text-primary);
+}
+
+.cartButton {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: $radius-md;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
 }
