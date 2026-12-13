@@ -2,10 +2,9 @@ import { type FC, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
-import type { Product } from '@/types'
-
 import fallbackImage from '../../assets/product-placeholder.jpeg'
 import style from './style.module.scss'
+import type { ProductCardItem } from './types'
 
 const priceFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -13,7 +12,7 @@ const priceFormatter = new Intl.NumberFormat('en-US', {
 })
 
 interface Props {
-  item: Product
+  item: ProductCardItem
 }
 
 export const ProductCard: FC<Props> = ({ item }) => {

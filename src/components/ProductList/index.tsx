@@ -1,12 +1,11 @@
 import type { FC } from 'react'
 
-import type { Product } from '@/types'
-
 import { ProductCard } from '../ProductCard'
+import type { ProductCardItem } from '../ProductCard/types'
 import style from './style.module.scss'
 
 interface Props {
-  items: Product[]
+  items: ProductCardItem[]
 }
 
 export const ProductList: FC<Props> = ({ items }) => {
