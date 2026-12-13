@@ -29,7 +29,7 @@ const ProductCard: FC = () => {
           <ProductDetails id={productId} />
         </>
       ) : (
-        <p>{t('product.notFound', { defaultValue: 'Товар не найден' })}</p>
+        <p>{t('product.notFound')}</p>
       )}
     </div>
   )

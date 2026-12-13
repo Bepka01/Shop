@@ -12,7 +12,15 @@ export const ProductList: FC<Props> = ({ items }) => {
   return (
     <ul className={style.list}>
       {items.map((item) => (
-        <ProductCard key={item.id} item={item} />
+        <ProductCard
+          price={item.price}
+          key={item.id}
+          title={item.title}
+          image={item.image}
+          id={item.id}
+          rate={item.rating.rate}
+          count={item.rating.count}
+        />
       ))}
     </ul>
   )
