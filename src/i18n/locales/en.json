@@ -25,7 +25,10 @@
     "jewelry": "Jewelry",
     "electronics": "Electronics",
     "sort": "Sort: featured",
-    "empty": "No products found"
+    "empty": "No products found",
+    "rating": "{{rate}} · {{count}} ratings",
+    "addToCart": "Add to cart",
+    "imageFallback": "No image"
   },
   "product": {
     "category": "Category",

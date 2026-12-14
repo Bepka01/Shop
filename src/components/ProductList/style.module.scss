@@ -1,4 +1,4 @@
-@use '../../styles/variables.scss' as *;
+@use '@/styles/variables.scss' as *;
 
 .list {
   display: grid;
@@ -20,58 +20,4 @@
   @media (max-width: 680px) {
     grid-template-columns: minmax(0, 306px);
   }
-}
-
-.card {
-  width: 100%;
-  max-width: 306px;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.link {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-
-.imgBlock {
-  max-width: 306px;
-  height: 225px;
-  flex-shrink: 0;
-  border-radius: $radius-xl;
-  background-color: var(--bg-surface-alt);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  margin-bottom: 12px;
-}
-
-.img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.title {
-  margin: 0 0 4px;
-  line-height: 1.4;
-  color: var(--text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.rating {
-  margin-bottom: 8px;
-  color: var(--text-muted);
-}
-
-.price {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--text-primary);
-  width: 100%;
 }

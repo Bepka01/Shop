@@ -25,7 +25,10 @@
     "jewelry": "Украшения",
     "electronics": "Электроника",
     "sort": "Порядок: по умолчанию",
-    "empty": "Товары не найдены"
+    "empty": "Товары не найдены",
+    "rating": "{{rate}} · {{count}} оценок",
+    "addToCart": "В корзину",
+    "imageFallback": "Нет фото"
   },
   "product": {
     "category": "Категория",
