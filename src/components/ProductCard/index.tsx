@@ -5,14 +5,20 @@ import { Link } from 'react-router-dom'
 import fallbackImage from '../../assets/product-placeholder.jpeg'
 import { Button } from '../ui/Button'
 import style from './style.module.scss'
-import type { ProductCardItem } from './types'
 
 const priceFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
 })
 
-type Props = Omit<ProductCardItem, 'rating'> & ProductCardItem['rating']
+interface Props {
+  id: number
+  title: string
+  image: string
+  price: number
+  rate: number
+  count: number
+}
 export const ProductCard: FC<Props> = ({
   title,
   image,
