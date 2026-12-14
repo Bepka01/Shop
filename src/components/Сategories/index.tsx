@@ -27,9 +27,9 @@ export const Categories: FC = () => {
       {(items) => (
         <div className={style.categoriesList}>
           {items.map((category) => (
-            <p className={style.category} key={category}>
-              {t(`categories.${category}`)}
-            </p>
+            <span className={style.category} key={category}>
+              {t(`categories.${category}`, { defaultValue: category })}
+            </span>
           ))}
         </div>
       )}

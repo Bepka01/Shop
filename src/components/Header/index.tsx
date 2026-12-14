@@ -3,6 +3,8 @@ import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink } from 'react-router-dom'
 
+import { ROUTES } from '@/app/routes'
+
 import LanguageSwitcher from '../LanguageSwitcher'
 import { Theme } from '../Theme'
 import { Container } from '../ui/Container'
@@ -37,10 +39,17 @@ export const Header: FC = () => {
           </nav>
 
           <div className={style.search}>
-            <Input variant="search" placeholder={t('header.search')} />
+            <Input
+              name="search"
+              type="search"
+              aria-label={t('header.search')}
+              disabled
+              variant="search"
+              placeholder={t('header.search')}
+            />
           </div>
 
-          <Link className={style.bag} to="/cart">
+          <Link className={style.bag} to={ROUTES.CART}>
             {t('header.cart')} · 0
           </Link>
         </div>
@@ -51,7 +60,7 @@ export const Header: FC = () => {
             <Theme />
           </div>
 
-          <NavLink to="/login" className={getNavLinkClass}>
+          <NavLink to={ROUTES.LOGIN} className={getNavLinkClass}>
             {t('header.login')}
           </NavLink>
         </div>
