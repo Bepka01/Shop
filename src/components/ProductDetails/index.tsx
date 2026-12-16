@@ -1,4 +1,4 @@
-import { type FC, useCallback } from 'react'
+import { type FC, useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { getProductById } from '@/api'
@@ -21,18 +21,37 @@ export const ProductDetails: FC<Props> = ({ id }) => {
   } = useFetch<Product>(fetchProductById)
 
   const { t } = useTranslation()
+  const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null)
 
-  const isReady = !loading && !error
-  const hasProduct = isReady && !!product
-  const isNotFound = isReady && !product
+  const isNotFound = !loading && error === 'notFound'
+  const isEmptyResponse = !loading && !error && !product
+  const hasProduct = !loading && !error && Boolean(product)
+  const requestError = error === 'notFound' ? null : error
+  const isImageFailed = Boolean(
+    product?.image && failedImageSrc === product.image,
+  )
 
   return (
     <div>
-      <RequestStatus error={error} loading={loading} onRetry={refetch} />
-      {hasProduct && (
+      <RequestStatus error={requestError} loading={loading} onRetry={refetch} />
+      {hasProduct && product && (
         <div>
           <h1>{product.title}</h1>
-          <img src={product.image} alt={product.title} width={200} />
+          {isImageFailed ? (
+            <div>
+              {t('product.imageUnavailable', {
+                defaultValue: t('common.empty'),
+              })}
+            </div>
+          ) : (
+            <img
+              loading="lazy"
+              src={product.image}
+              alt={product.title}
+              width={200}
+              onError={() => setFailedImageSrc(product.image)}
+            />
+          )}
           <p>{product.description}</p>
           <p>
             {t('product.price')}: {product.price} {t('common.currency')}
@@ -40,6 +59,7 @@ export const ProductDetails: FC<Props> = ({ id }) => {
         </div>
       )}
       {isNotFound && <div>{t('product.notFound')}</div>}
+      {isEmptyResponse && <div>{t('common.empty')}</div>}
     </div>
   )
 }

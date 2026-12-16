@@ -4,28 +4,21 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  gap: $spacing-md + $spacing-xs;
   list-style: none;
   padding: 0;
-  margin: 0 0 30px;
+  margin: 0 0 ($spacing-xl - $spacing-xs * 0.5);
 }
 
 .category {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 38px;
-  padding: 0 20px;
+  height: $spacing-xl + $spacing-xs + $spacing-xs * 0.5;
+  padding: 0 ($spacing-md + $spacing-xs);
   background-color: var(--bg-surface-alt);
   border: 1px solid var(--border);
   border-radius: $radius-xl;
   color: var(--text-primary);
   white-space: nowrap;
-  cursor: pointer;
-
-  &.active {
-    background-color: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-accent);
-  }
 }
