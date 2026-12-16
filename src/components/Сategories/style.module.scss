@@ -2,10 +2,13 @@
 
 .categoriesList {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: calc($spacing-md + $spacing-xs);
   list-style: none;
   padding: 0;
+  margin: 0 0 ($spacing-xl - $spacing-xs * 0.5);
+  min-width: 0;
 }
 
 .category {
@@ -21,7 +24,10 @@
   border-radius: $radius-xl;
   color: var(--text-primary);
   white-space: nowrap;
-  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent);
+  }
 
   &.active {
     background-color: var(--accent);

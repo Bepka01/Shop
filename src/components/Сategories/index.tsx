@@ -67,7 +67,7 @@ export const Categories: FC<CategoriesProps> = ({
                 key={category}
                 onClick={() => handleSelect(category)}
               >
-                {t(`categories.${category}`, category)}
+                {t(`categories.${category}`, { defaultValue: category })}
               </Button>
             )
           })}

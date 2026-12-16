@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import fallbackImage from '../../assets/product-placeholder.jpeg'
+import { Button } from '../ui/Button'
 import style from './style.module.scss'
-import type { ProductCardItem } from './types'
 
 const priceFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -12,23 +12,34 @@ const priceFormatter = new Intl.NumberFormat('en-US', {
 })
 
 interface Props {
-  item: ProductCardItem
+  id: number
+  title: string
+  image: string
+  price: number
+  rate: number
+  count: number
 }
-
-export const ProductCard: FC<Props> = ({ item }) => {
+export const ProductCard: FC<Props> = ({
+  title,
+  image,
+  id,
+  rate,
+  count,
+  price,
+}) => {
   const { t } = useTranslation()
   const [imageFailed, setImageFailed] = useState(false)
-  const showImage = Boolean(item.image) && !imageFailed
+  const showImage = Boolean(image) && !imageFailed
 
   return (
     <li className={style.card}>
-      <Link className={style.link} to={`/products/${item.id}`}>
+      <Link className={style.link} to={`/products/${id}`}>
         <div className={style.imgBlock}>
           {showImage ? (
             <img
               className={style.img}
-              src={item.image}
-              alt={item.title}
+              src={image}
+              alt={title}
               loading="lazy"
               onError={() => setImageFailed(true)}
             />
@@ -41,27 +52,28 @@ export const ProductCard: FC<Props> = ({ item }) => {
           )}
         </div>
 
-        <p className={style.title}>{item.title}</p>
+        <p className={style.title}>{title}</p>
 
         <span className={style.rating}>
           {t('catalog.rating', {
-            rate: item.rating.rate,
-            count: item.rating.count,
+            rate: rate,
+            count: count,
           })}
         </span>
       </Link>
 
       <div className={style.footer}>
-        <span className={style.price}>{priceFormatter.format(item.price)}</span>
-        <button
+        <span className={style.price}>{priceFormatter.format(price)}</span>
+        <Button
           type="button"
           className={style.cartButton}
           disabled
+          unstyled
           aria-label={t('catalog.addToCart')}
           title={t('catalog.addToCart')}
         >
           +
-        </button>
+        </Button>
       </div>
     </li>
   )

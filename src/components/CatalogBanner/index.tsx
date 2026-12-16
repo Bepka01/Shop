@@ -7,6 +7,12 @@ import style from './style.module.scss'
 export const CatalogBanner = () => {
   const { t } = useTranslation()
 
+  const scrollToProducts = () => {
+    document
+      .getElementById('catalog-products')
+      ?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <section className={style.banner}>
       <div className={style.content}>
@@ -28,7 +34,7 @@ export const CatalogBanner = () => {
         </div>
 
         <div className={style.actions}>
-          <Button>{t('catalog.explore')} →</Button>
+          <Button onClick={scrollToProducts}>{t('catalog.explore')} →</Button>
         </div>
       </div>
 

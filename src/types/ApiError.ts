@@ -1,1 +1,1 @@
-export type ApiErrorType = 'server' | 'network' | 'unknown'
+export type ApiErrorType = 'server' | 'network' | 'unknown' | 'notFound'

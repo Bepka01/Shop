@@ -1,11 +1,13 @@
 import type { ReactElement, ReactNode } from 'react'
 
+import type { ApiErrorType } from '@/types'
+
 import { ListRenderer } from '../ListRender'
 import { RequestStatus } from '../RequestStatus'
 
 interface Props<T> {
   loading: boolean
-  error: string | null
+  error: ApiErrorType | null
   onRetry: () => void
   data: T[] | null
   emptyText: ReactNode

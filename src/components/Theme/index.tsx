@@ -10,7 +10,7 @@ const light = '☀️'
 export const Theme: FC = () => {
   const { theme, toggleTheme } = useTheme()
   return (
-    <button className={style.theme} onClick={toggleTheme}>
+    <button className={style.theme} type="button" onClick={toggleTheme}>
       {theme === 'light' ? dark : light}
     </button>
   )
