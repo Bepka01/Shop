@@ -1,5 +1,5 @@
 import cn from 'classnames'
-import type { FC } from 'react'
+import { type FC } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink } from 'react-router-dom'
 
@@ -19,7 +19,12 @@ const NAV_LINKS = [
 const getNavLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(style.navLink, { [style.active]: isActive })
 
-export const Header: FC = () => {
+interface Props {
+  value: string
+  onChange: (value: string) => void
+}
+
+export const Header: FC<Props> = ({ value, onChange }) => {
   const { t } = useTranslation()
 
   return (
@@ -40,10 +45,11 @@ export const Header: FC = () => {
 
           <div className={style.search}>
             <Input
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
               name="search"
               type="search"
               aria-label={t('header.search')}
-              disabled
               variant="search"
               placeholder={t('header.search')}
             />

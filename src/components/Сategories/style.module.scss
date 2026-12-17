@@ -2,17 +2,17 @@
 
 .categoriesList {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: calc($spacing-md + $spacing-xs);
+  gap: $spacing-sm;
   list-style: none;
   padding: 0;
-  margin: 0 0 ($spacing-xl - $spacing-xs * 0.5);
+  margin: 0;
   min-width: 0;
 }
 
 .category {
-  display: flex;
+  display: inline-flex;
   flex: 0 0 auto;
   width: auto;
   align-items: center;
@@ -24,6 +24,7 @@
   border-radius: $radius-xl;
   color: var(--text-primary);
   white-space: nowrap;
+  cursor: pointer;
 
   &:hover {
     border-color: var(--accent);
@@ -33,5 +34,12 @@
     background-color: var(--accent);
     border-color: var(--accent);
     color: var(--on-accent);
+  }
+}
+
+@media (max-width: 960px) {
+  .categoriesList {
+    flex-wrap: wrap;
+    gap: $spacing-xs;
   }
 }

@@ -25,11 +25,15 @@
     "women": "Женщинам",
     "jewelry": "Украшения",
     "electronics": "Электроника",
-    "sort": "Порядок: по умолчанию",
+    "sort": "Сортировка: по умолчанию",
     "empty": "Товары не найдены",
     "rating": "{{rate}} · {{count}} оценок",
     "addToCart": "В корзину",
-    "imageFallback": "Нет фото"
+    "imageFallback": "Нет фото",
+    "sortAsc": "Цена: по возрастанию",
+    "sortDesc": "Цена: по убыванию",
+    "resetFilters": "Сбросить",
+    "noResults": "По фильтрам ничего не найдено"
   },
   "product": {
     "category": "Категория",
