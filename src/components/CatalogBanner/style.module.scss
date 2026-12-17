@@ -1,0 +1,153 @@
+@use '../../styles/theme.scss' as *;
+@use '../../styles/variables.scss' as *;
+
+.banner {
+  position: relative;
+  width: 100%;
+  min-height: 298px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $spacing-lg;
+  background-color: var(--bg-banner);
+  border: 1px solid var(--border);
+  border-radius: $radius-xl;
+  padding: calc($spacing-xl + $spacing-xs) $spacing-2xl;
+  overflow: hidden;
+  margin-bottom: calc($spacing-xl + $spacing-xs);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 620px;
+  min-width: 0;
+  flex: 1;
+}
+
+.collection {
+  margin-bottom: $spacing-md;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.heading {
+  margin: 0 0 $spacing-sm;
+  font-size: clamp(24px, 3.2vw, 38px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.bodyRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  width: 100%;
+  margin-bottom: $spacing-lg;
+}
+
+.description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  min-width: 0;
+  flex: 1;
+}
+
+.mobileMedia {
+  display: none;
+  flex-shrink: 0;
+}
+
+.mobileImage {
+  width: $spacing-72;
+  height: auto;
+  object-fit: contain;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  width: auto;
+}
+
+.desktopMedia {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 340px;
+  align-self: stretch;
+}
+
+.desktopImage {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 960px) {
+  .banner {
+    min-height: auto;
+    padding: $spacing-lg $spacing-xl;
+  }
+
+  .desktopMedia {
+    width: 220px;
+  }
+
+  .desktopImage {
+    width: 110px;
+  }
+}
+
+@media (max-width: 640px) {
+  .banner {
+    min-height: auto;
+    padding: $spacing-lg calc($spacing-md + $spacing-xs);
+  }
+
+  .content {
+    max-width: 100%;
+  }
+
+  .heading {
+    font-size: 28px;
+    line-height: 1.15;
+    margin-bottom: $spacing-md;
+  }
+
+  .bodyRow {
+    margin-bottom: calc($spacing-md + $spacing-xs);
+  }
+
+  .desktopMedia {
+    display: none;
+  }
+
+  .mobileMedia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .actions {
+    width: 100%;
+
+    > * {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}

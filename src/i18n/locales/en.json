@@ -14,6 +14,7 @@
     "brand": "everyday objects"
   },
   "catalog": {
+    "categories": "Categories",
     "collection": "COLLECTION / 01",
     "heroTitle": "Less, but better. More like you.",
     "heroDescription": "Clothing, jewelry and tech in one place.",
@@ -86,6 +87,7 @@
     "unknown": "An unknown error occurred. Please try again later"
   },
   "categories": {
+    "all": "All products",
     "electronics": "Electronics",
     "jewelery": "Jewelry",
     "men's clothing": "Men",

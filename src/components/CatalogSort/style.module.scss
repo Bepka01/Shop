@@ -1,0 +1,42 @@
+@use '../../styles/variables.scss' as *;
+
+.sortButton {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc($spacing-xl + $spacing-xs);
+  padding: 0 calc($spacing-sm + $spacing-xs);
+  font: inherit;
+  font-size: $font-size-caption;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: $radius-xl;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-surface-alt);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sortButton {
+    height: $spacing-xl;
+    padding: 0 $spacing-sm;
+  }
+}

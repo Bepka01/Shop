@@ -4,21 +4,34 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: $spacing-md + $spacing-xs;
+  gap: calc($spacing-md + $spacing-xs);
   list-style: none;
   padding: 0;
   margin: 0 0 ($spacing-xl - $spacing-xs * 0.5);
+  min-width: 0;
 }
 
 .category {
   display: flex;
+  flex: 0 0 auto;
+  width: auto;
   align-items: center;
   justify-content: center;
-  height: $spacing-xl + $spacing-xs + $spacing-xs * 0.5;
-  padding: 0 ($spacing-md + $spacing-xs);
+  height: calc($spacing-xl + $spacing-xs);
+  padding: 0 calc($spacing-md + $spacing-xs);
   background-color: var(--bg-surface-alt);
   border: 1px solid var(--border);
   border-radius: $radius-xl;
   color: var(--text-primary);
   white-space: nowrap;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+
+  &.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
 }
