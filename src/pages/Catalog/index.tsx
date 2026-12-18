@@ -1,10 +1,9 @@
 import { type FC, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useOutletContext } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 
 import { CatalogBanner } from '@/components/CatalogBanner'
 import { CatalogSort, type SortOrder } from '@/components/CatalogSort'
-import type { AppOutletContext } from '@/components/Layout'
 import { Products } from '@/components/Products'
 import { Categories, type SelectedCategory } from '@/components/Сategories'
 import { useDebounce } from '@/hooks/useDebounce'
@@ -12,20 +11,27 @@ import { useDebounce } from '@/hooks/useDebounce'
 import style from './styles.module.scss'
 
 const Catalog: FC = () => {
-  const { searchQuery, setSearchQuery } = useOutletContext<AppOutletContext>()
-  const debouncedSearchQuery = useDebounce(searchQuery, 300)
   const { t } = useTranslation()
   const [selectedCategory, setSelectedCategory] =
     useState<SelectedCategory>(null)
   const [sortOrder, setSortOrder] = useState<SortOrder>('default')
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  const q = searchParams.get('q') ?? ''
+
+  const debouncedSearchQuery = useDebounce(q, 300)
 
   const hasActiveFilters =
-    searchQuery.trim() !== '' ||
-    selectedCategory !== null ||
-    sortOrder !== 'default'
-
+    q.trim() !== '' || selectedCategory !== null || sortOrder !== 'default'
   const handleResetFilters = () => {
-    setSearchQuery('')
+    setSearchParams(
+      (prev) => {
+        const n = new URLSearchParams(prev)
+        n.delete('q')
+        return n
+      },
+      { replace: true },
+    )
     setSelectedCategory(null)
     setSortOrder('default')
   }

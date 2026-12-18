@@ -11,6 +11,12 @@ const NEXT_SORT_ORDER: Record<SortOrder, SortOrder> = {
   'price-desc': 'default',
 }
 
+const SORT_LABEL_KEYS: Record<SortOrder, string> = {
+  default: 'catalog.sort',
+  'price-asc': 'catalog.sortAsc',
+  'price-desc': 'catalog.sortDesc',
+}
+
 interface Props {
   value: SortOrder
   onChange: (value: SortOrder) => void
@@ -19,13 +25,6 @@ interface Props {
 export const CatalogSort: FC<Props> = ({ value, onChange }) => {
   const { t } = useTranslation()
 
-  const label =
-    value === 'price-asc'
-      ? t('catalog.sortAsc')
-      : value === 'price-desc'
-        ? t('catalog.sortDesc')
-        : t('catalog.sort')
-
   return (
     <button
       type="button"
@@ -33,7 +32,7 @@ export const CatalogSort: FC<Props> = ({ value, onChange }) => {
       aria-pressed={value !== 'default'}
       onClick={() => onChange(NEXT_SORT_ORDER[value])}
     >
-      <span>{label}</span>
+      <span>{t(SORT_LABEL_KEYS[value])}</span>
     </button>
   )
 }

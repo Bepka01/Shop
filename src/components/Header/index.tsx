@@ -1,7 +1,7 @@
 import cn from 'classnames'
 import { type FC } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useSearchParams } from 'react-router-dom'
 
 import { ROUTES } from '@/app/routes'
 
@@ -19,13 +19,10 @@ const NAV_LINKS = [
 const getNavLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(style.navLink, { [style.active]: isActive })
 
-interface Props {
-  value: string
-  onChange: (value: string) => void
-}
-
-export const Header: FC<Props> = ({ value, onChange }) => {
+export const Header: FC = () => {
   const { t } = useTranslation()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const q = searchParams.get('q') ?? ''
 
   return (
     <header className={style.header}>
@@ -45,8 +42,19 @@ export const Header: FC<Props> = ({ value, onChange }) => {
 
           <div className={style.search}>
             <Input
-              value={value}
-              onChange={(e) => onChange(e.target.value)}
+              value={q}
+              onChange={(e) => {
+                const value = e.target.value
+                setSearchParams(
+                  (prev) => {
+                    const next = new URLSearchParams(prev)
+                    if (value) next.set('q', value)
+                    else next.delete('q')
+                    return next
+                  },
+                  { replace: true },
+                )
+              }}
               name="search"
               type="search"
               aria-label={t('header.search')}
