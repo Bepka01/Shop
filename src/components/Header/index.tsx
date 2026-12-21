@@ -22,7 +22,7 @@ const getNavLinkClass = ({ isActive }: { isActive: boolean }) =>
 export const Header: FC = () => {
   const { t } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
-  const q = searchParams.get('q') ?? ''
+  const q = searchParams.get('name') ?? ''
 
   return (
     <header className={style.header}>
@@ -48,8 +48,8 @@ export const Header: FC = () => {
                 setSearchParams(
                   (prev) => {
                     const next = new URLSearchParams(prev)
-                    if (value) next.set('q', value)
-                    else next.delete('q')
+                    if (value) next.set('name', value)
+                    else next.delete('name')
                     return next
                   },
                   { replace: true },

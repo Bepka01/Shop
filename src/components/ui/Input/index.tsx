@@ -25,6 +25,7 @@ export const Input: FC<Props> = ({
 }: Props) => {
   const generatedId = useId()
   const inputId = id ?? generatedId
+
   return (
     <div className={cn(style.wrapper, style[variant], className)}>
       {label && (

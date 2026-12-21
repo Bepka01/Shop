@@ -2,7 +2,7 @@ import { type FC, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { getProducts, getProductsByCategory } from '@/api'
-import type { SortOrder } from '@/components/CatalogSort'
+import { SORT_ORDER, type SortOrder } from '@/constants'
 import { useFetch } from '@/hooks/useFetch'
 import type { Product } from '@/types'
 
@@ -21,7 +21,7 @@ interface Props {
 export const Products: FC<Props> = ({
   selectedCategory = null,
   debouncedSearchQuery = '',
-  sortOrder = 'default',
+  sortOrder = SORT_ORDER.default,
   onResetFilters,
 }) => {
   const fetchProducts = useCallback(
@@ -59,9 +59,9 @@ export const Products: FC<Props> = ({
           : items
 
         const sortedItems =
-          sortOrder === 'price-asc'
+          sortOrder === SORT_ORDER.priceAsc
             ? [...filteredItems].sort((a, b) => a.price - b.price)
-            : sortOrder === 'price-desc'
+            : sortOrder === SORT_ORDER.priceDesc
               ? [...filteredItems].sort((a, b) => b.price - a.price)
               : filteredItems
 
@@ -69,7 +69,7 @@ export const Products: FC<Props> = ({
           const hasActiveFilters =
             normalizedQuery !== '' ||
             selectedCategory !== null ||
-            sortOrder !== 'default'
+            sortOrder !== SORT_ORDER.default
 
           return (
             <div className={style.empty}>

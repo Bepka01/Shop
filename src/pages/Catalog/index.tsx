@@ -1,12 +1,13 @@
 import { type FC, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
+import { useDebounceValue } from 'usehooks-ts'
 
 import { CatalogBanner } from '@/components/CatalogBanner'
-import { CatalogSort, type SortOrder } from '@/components/CatalogSort'
+import { CatalogSort } from '@/components/CatalogSort'
 import { Products } from '@/components/Products'
 import { Categories, type SelectedCategory } from '@/components/Сategories'
-import { useDebounce } from '@/hooks/useDebounce'
+import { SORT_ORDER, type SortOrder } from '@/constants'
 
 import style from './styles.module.scss'
 
@@ -14,26 +15,28 @@ const Catalog: FC = () => {
   const { t } = useTranslation()
   const [selectedCategory, setSelectedCategory] =
     useState<SelectedCategory>(null)
-  const [sortOrder, setSortOrder] = useState<SortOrder>('default')
+  const [sortOrder, setSortOrder] = useState<SortOrder>(SORT_ORDER.default)
   const [searchParams, setSearchParams] = useSearchParams()
 
-  const q = searchParams.get('q') ?? ''
+  const q = searchParams.get('name') ?? ''
 
-  const debouncedSearchQuery = useDebounce(q, 300)
+  const [debounced] = useDebounceValue(q, 300)
 
   const hasActiveFilters =
-    q.trim() !== '' || selectedCategory !== null || sortOrder !== 'default'
+    q.trim() !== '' ||
+    selectedCategory !== null ||
+    sortOrder !== SORT_ORDER.default
   const handleResetFilters = () => {
     setSearchParams(
       (prev) => {
         const n = new URLSearchParams(prev)
-        n.delete('q')
+        n.delete('name')
         return n
       },
       { replace: true },
     )
     setSelectedCategory(null)
-    setSortOrder('default')
+    setSortOrder(SORT_ORDER.default)
   }
 
   return (
@@ -63,7 +66,7 @@ const Catalog: FC = () => {
 
       <section id="catalog-products">
         <Products
-          debouncedSearchQuery={debouncedSearchQuery}
+          debouncedSearchQuery={debounced}
           selectedCategory={selectedCategory}
           sortOrder={sortOrder}
           onResetFilters={handleResetFilters}
