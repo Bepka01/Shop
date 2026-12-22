@@ -20,16 +20,61 @@
 .toolbar {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   justify-content: space-between;
   gap: $spacing-md;
   margin-bottom: $spacing-xl;
   min-width: 0;
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $spacing-xs;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.resetButton {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc($spacing-xl + $spacing-xs);
+  padding: 0 calc($spacing-sm + $spacing-xs);
+  font: inherit;
+  font-size: $font-size-caption;
+  line-height: 1.2;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: $radius-xl;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-surface-alt);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
 @media (max-width: 960px) {
   .page {
     padding: calc($spacing-md + $spacing-xs) 0 calc($spacing-xl + $spacing-sm);
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
   }
 }
 
@@ -46,5 +91,10 @@
   .toolbar {
     gap: calc($spacing-sm + $spacing-xs);
     margin-bottom: $spacing-md;
+  }
+
+  .resetButton {
+    height: $spacing-xl;
+    padding: 0 $spacing-sm;
   }
 }

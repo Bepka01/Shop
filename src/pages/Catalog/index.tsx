@@ -1,10 +1,13 @@
 import { type FC, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router-dom'
+import { useDebounceValue } from 'usehooks-ts'
 
 import { CatalogBanner } from '@/components/CatalogBanner'
 import { CatalogSort } from '@/components/CatalogSort'
 import { Products } from '@/components/Products'
 import { Categories, type SelectedCategory } from '@/components/Сategories'
+import { SORT_ORDER, type SortOrder } from '@/constants'
 
 import style from './styles.module.scss'
 
@@ -12,6 +15,29 @@ const Catalog: FC = () => {
   const { t } = useTranslation()
   const [selectedCategory, setSelectedCategory] =
     useState<SelectedCategory>(null)
+  const [sortOrder, setSortOrder] = useState<SortOrder>(SORT_ORDER.default)
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  const q = searchParams.get('name') ?? ''
+
+  const [debounced] = useDebounceValue(q, 300)
+
+  const hasActiveFilters =
+    q.trim() !== '' ||
+    selectedCategory !== null ||
+    sortOrder !== SORT_ORDER.default
+  const handleResetFilters = () => {
+    setSearchParams(
+      (prev) => {
+        const n = new URLSearchParams(prev)
+        n.delete('name')
+        return n
+      },
+      { replace: true },
+    )
+    setSelectedCategory(null)
+    setSortOrder(SORT_ORDER.default)
+  }
 
   return (
     <div className={style.page}>
@@ -23,11 +49,28 @@ const Catalog: FC = () => {
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
         />
-        <CatalogSort />
+
+        <div className={style.actions}>
+          <CatalogSort value={sortOrder} onChange={setSortOrder} />
+          {hasActiveFilters && (
+            <button
+              type="button"
+              className={style.resetButton}
+              onClick={handleResetFilters}
+            >
+              {t('catalog.resetFilters')}
+            </button>
+          )}
+        </div>
       </div>
 
       <section id="catalog-products">
-        <Products selectedCategory={selectedCategory} />
+        <Products
+          debouncedSearchQuery={debounced}
+          selectedCategory={selectedCategory}
+          sortOrder={sortOrder}
+          onResetFilters={handleResetFilters}
+        />
       </section>
     </div>
   )

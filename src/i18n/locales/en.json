@@ -29,7 +29,11 @@
     "empty": "No products found",
     "rating": "{{rate}} · {{count}} ratings",
     "addToCart": "Add to cart",
-    "imageFallback": "No image"
+    "imageFallback": "No image",
+    "sortAsc": "Price: low to high",
+    "sortDesc": "Price: high to low",
+    "resetFilters": "Reset",
+    "noResults": "No results for your filters"
   },
   "product": {
     "category": "Category",
