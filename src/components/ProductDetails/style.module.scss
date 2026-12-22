@@ -1,0 +1,236 @@
+.root {
+  width: 100%;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--bg-media, var(--bg-surface-alt));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+}
+
+.mediaFallback {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.breadcrumbs {
+  margin-bottom: 35px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.breadcrumbsList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.breadcrumbsItem {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.breadcrumbsItem:not(:last-child)::after {
+  content: '/';
+  margin-left: 6px;
+  color: var(--text-muted);
+}
+
+.breadcrumbsLink {
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+  }
+}
+
+.breadcrumbsCurrent {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: min(520px, 100%);
+}
+
+.title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rating {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.price {
+  margin: 4px 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.description {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  opacity: 0.85;
+}
+
+.purchaseBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.quantityLabel {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.purchaseRow {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  overflow: hidden;
+
+  button {
+    width: 38px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  span {
+    min-width: 32px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+}
+
+.addButton {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+}
+
+.noteCard {
+  margin-top: 8px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--bg-banner);
+  border: 1px solid var(--border);
+}
+
+.noteTitle {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.noteText {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.stateBox {
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 660px) minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .media {
+    position: sticky;
+    top: 24px;
+    height: 646px;
+    aspect-ratio: auto;
+    padding: 36px;
+
+    img {
+      max-width: 344px;
+      max-height: 480px;
+      width: auto;
+      height: auto;
+    }
+  }
+
+  .title {
+    font-size: 36px;
+  }
+}
