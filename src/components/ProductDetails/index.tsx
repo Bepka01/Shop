@@ -1,13 +1,12 @@
 import { type FC, useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
 import { useCounter } from 'usehooks-ts'
 
 import { getProductById } from '@/api'
-import { ROUTES } from '@/app/routes'
 import { useFetch } from '@/hooks/useFetch'
 import type { Product } from '@/types'
 
+import { BreadCrumbs } from '../BreadCrumbs'
 import { RequestStatus } from '../RequestStatus'
 import { Button } from '../ui/Button'
 import style from './style.module.scss'
@@ -43,34 +42,7 @@ export const ProductDetails: FC<Props> = ({ id }) => {
 
       {hasProduct && product && (
         <>
-          <nav className={style.breadcrumbs} aria-label="Breadcrumb">
-            <ol className={style.breadcrumbsList}>
-              <li className={style.breadcrumbsItem}>
-                <Link className={style.breadcrumbsLink} to={ROUTES.CATALOG}>
-                  {t('header.catalog')}
-                </Link>
-              </li>
-
-              {product.category && (
-                <li className={style.breadcrumbsItem}>
-                  <Link
-                    className={style.breadcrumbsLink}
-                    to={`${ROUTES.CATALOG}?category=${encodeURIComponent(product.category)}`}
-                  >
-                    {t(`categories.${product.category}`, {
-                      defaultValue: product.category,
-                    })}
-                  </Link>
-                </li>
-              )}
-
-              <li className={style.breadcrumbsItem}>
-                <span className={style.breadcrumbsCurrent} aria-current="page">
-                  {product.title}
-                </span>
-              </li>
-            </ol>
-          </nav>
+          <BreadCrumbs title={product.title} category={product.category} />
 
           <div className={style.layout}>
             <div className={style.media}>
