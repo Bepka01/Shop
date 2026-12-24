@@ -20,13 +20,9 @@ const ProductCard: FC = () => {
 
   return (
     <div className={styles.page}>
-      <h1>{t('product.title')}</h1>
       {productId !== null && productId > 0 ? (
         <>
-          <p>
-            {t('product.id')}: {productId}
-          </p>
-          <ProductDetails id={productId} />
+          <ProductDetails key={productId} id={productId} />
         </>
       ) : (
         <p>{t('product.notFound')}</p>
