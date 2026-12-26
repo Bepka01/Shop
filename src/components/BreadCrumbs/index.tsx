@@ -2,44 +2,49 @@ import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
-import { ROUTES } from '@/app/routes'
-
 import style from './style.module.scss'
 
-interface Props {
-  title: string
-  category: string
+export interface BreadcrumbItem {
+  label: string
+  to?: string
 }
 
-export const BreadCrumbs: FC<Props> = ({ title, category }) => {
+interface Props {
+  items: BreadcrumbItem[]
+}
+
+export const BreadCrumbs: FC<Props> = ({ items }) => {
   const { t } = useTranslation()
+
   return (
-    <nav className={style.breadcrumbs} aria-label="Breadcrumb">
+    <nav className={style.breadcrumbs} aria-label={t('breadcrumbs.label')}>
       <ol className={style.breadcrumbsList}>
-        <li className={style.breadcrumbsItem}>
-          <Link className={style.breadcrumbsLink} to={ROUTES.CATALOG}>
-            {t('header.catalog')}
-          </Link>
-        </li>
+        {items.map((item, index) => {
+          const isLast = index === items.length - 1
 
-        {category && (
-          <li className={style.breadcrumbsItem}>
-            <Link
-              className={style.breadcrumbsLink}
-              to={`${ROUTES.CATALOG}?category=${encodeURIComponent(category)}`}
+          return (
+            <li
+              className={style.breadcrumbsItem}
+              key={`${index}-${item.label}`}
             >
-              {t(`categories.${category}`, {
-                defaultValue: category,
-              })}
-            </Link>
-          </li>
-        )}
+              {item.to ? (
+                <Link className={style.breadcrumbsLink} to={item.to}>
+                  {item.label}
+                </Link>
+              ) : (
+                <span className={style.breadcrumbsCurrent} aria-current="page">
+                  {item.label}
+                </span>
+              )}
 
-        <li className={style.breadcrumbsItem}>
-          <span className={style.breadcrumbsCurrent} aria-current="page">
-            {title}
-          </span>
-        </li>
+              {!isLast && (
+                <span className={style.separator} aria-hidden="true">
+                  /
+                </span>
+              )}
+            </li>
+          )
+        })}
       </ol>
     </nav>
   )

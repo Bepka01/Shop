@@ -84,6 +84,9 @@
     "empty": "Здесь пока пусто",
     "currency": "USD"
   },
+  "breadcrumbs": {
+    "label": "Хлебные крошки"
+  },
   "language": {
     "current": "Текущий язык"
   },
