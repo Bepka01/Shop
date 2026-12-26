@@ -13,29 +13,43 @@ import style from './styles.module.scss'
 
 const Catalog: FC = () => {
   const { t } = useTranslation()
-  const [selectedCategory, setSelectedCategory] =
-    useState<SelectedCategory>(null)
-  const [sortOrder, setSortOrder] = useState<SortOrder>(SORT_ORDER.default)
   const [searchParams, setSearchParams] = useSearchParams()
+  const selectedCategory = searchParams.get('category')
+  const [sortOrder, setSortOrder] = useState<SortOrder>(SORT_ORDER.default)
 
   const q = searchParams.get('name') ?? ''
-
   const [debounced] = useDebounceValue(q, 300)
 
   const hasActiveFilters =
     q.trim() !== '' ||
     selectedCategory !== null ||
     sortOrder !== SORT_ORDER.default
-  const handleResetFilters = () => {
+
+  const handleSelectCategory = (category: SelectedCategory) => {
     setSearchParams(
       (prev) => {
-        const n = new URLSearchParams(prev)
-        n.delete('name')
-        return n
+        const next = new URLSearchParams(prev)
+        if (category) {
+          next.set('category', category)
+        } else {
+          next.delete('category')
+        }
+        return next
       },
       { replace: true },
     )
-    setSelectedCategory(null)
+  }
+
+  const handleResetFilters = () => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.delete('name')
+        next.delete('category')
+        return next
+      },
+      { replace: true },
+    )
     setSortOrder(SORT_ORDER.default)
   }
 
@@ -47,7 +61,7 @@ const Catalog: FC = () => {
       <div className={style.toolbar}>
         <Categories
           selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
+          onSelectCategory={handleSelectCategory}
         />
 
         <div className={style.actions}>
