@@ -1,12 +1,13 @@
-import { type FC, useCallback, useState } from 'react'
+import { type FC, useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useCounter } from 'usehooks-ts'
 
 import { getProductById } from '@/api'
+import { ROUTES } from '@/app/routes'
 import { useFetch } from '@/hooks/useFetch'
 import type { Product } from '@/types'
 
-import { BreadCrumbs } from '../BreadCrumbs'
+import { type BreadcrumbItem, BreadCrumbs } from '../BreadCrumbs'
 import { RequestStatus } from '../RequestStatus'
 import { Button } from '../ui/Button'
 import style from './style.module.scss'
@@ -36,13 +37,36 @@ export const ProductDetails: FC<Props> = ({ id }) => {
     product?.image && failedImageSrc === product.image,
   )
 
+  const breadcrumbs = useMemo<BreadcrumbItem[]>(() => {
+    const items: BreadcrumbItem[] = [
+      { label: t('header.catalog'), to: ROUTES.CATALOG },
+    ]
+
+    if (product?.category) {
+      items.push({
+        label: t(`categories.${product.category}`, {
+          defaultValue: product.category,
+        }),
+        to: `${ROUTES.CATALOG}?category=${encodeURIComponent(product.category)}`,
+      })
+    }
+
+    if (product) {
+      items.push({ label: product.title })
+    }
+
+    return items
+  }, [product, t])
+
   return (
     <div className={style.root}>
       <RequestStatus error={requestError} loading={loading} onRetry={refetch} />
 
       {hasProduct && product && (
         <>
-          <BreadCrumbs title={product.title} category={product.category} />
+          <div className={style.breadcrumbsBlock}>
+            <BreadCrumbs items={breadcrumbs} />
+          </div>
 
           <div className={style.layout}>
             <div className={style.media}>

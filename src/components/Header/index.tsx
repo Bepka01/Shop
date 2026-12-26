@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, NavLink, useSearchParams } from 'react-router-dom'
 
 import { ROUTES } from '@/app/routes'
+import { selectTotalQuantity, useCartStore } from '@/stores'
 
 import LanguageSwitcher from '../LanguageSwitcher'
 import { Theme } from '../Theme'
@@ -23,6 +24,7 @@ export const Header: FC = () => {
   const { t } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
   const q = searchParams.get('name') ?? ''
+  const totalQuantity = useCartStore(selectTotalQuantity)
 
   return (
     <header className={style.header}>
@@ -64,7 +66,7 @@ export const Header: FC = () => {
           </div>
 
           <Link className={style.bag} to={ROUTES.CART}>
-            {t('header.cart')} · 0
+            {t('header.cart')} · {totalQuantity}
           </Link>
         </div>
 
