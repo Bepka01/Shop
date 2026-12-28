@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 
 import type { CartProduct } from '@/types'
 
@@ -8,6 +9,33 @@ interface Props {
   setQuantity: (productId: number, quantity: number) => void
   removeItem: (productId: number) => void
   clearCart: () => void
+}
+
+const normalizeItems = (value: unknown): CartProduct[] => {
+  if (!Array.isArray(value)) return []
+
+  const seen = new Set<number>()
+  const items: CartProduct[] = []
+
+  for (const item of value) {
+    if (typeof item !== 'object' || item === null) continue
+
+    const { productId, quantity } = item as Record<string, unknown>
+    if (
+      typeof productId !== 'number' ||
+      typeof quantity !== 'number' ||
+      !isValidProductId(productId) ||
+      !isValidQuantity(quantity) ||
+      seen.has(productId)
+    ) {
+      continue
+    }
+
+    seen.add(productId)
+    items.push({ productId, quantity })
+  }
+
+  return items
 }
 
 const isValidProductId = (value: number): boolean =>
@@ -24,44 +52,60 @@ export const selectItemQuantity =
   (state: Props): number =>
     state.items.find((item) => item.productId === productId)?.quantity ?? 0
 
-export const useCartStore = create<Props>((set) => ({
-  items: [],
+export const useCartStore = create<Props>()(
+  persist(
+    (set) => ({
+      items: [],
 
-  addItem: (productId, quantity = 1) => {
-    if (!isValidProductId(productId) || !isValidQuantity(quantity)) return
+      addItem: (productId, quantity = 1) => {
+        if (!isValidProductId(productId) || !isValidQuantity(quantity)) return
 
-    set((state) => {
-      const existing = state.items.find((item) => item.productId === productId)
-      if (existing) {
-        return {
+        set((state) => {
+          const existing = state.items.find(
+            (item) => item.productId === productId,
+          )
+          if (existing) {
+            return {
+              items: state.items.map((item) =>
+                item.productId === productId
+                  ? { ...item, quantity: item.quantity + quantity }
+                  : item,
+              ),
+            }
+          }
+          return { items: [...state.items, { productId, quantity }] }
+        })
+      },
+
+      setQuantity: (productId, quantity) => {
+        if (!isValidProductId(productId) || !isValidQuantity(quantity)) return
+
+        set((state) => ({
           items: state.items.map((item) =>
-            item.productId === productId
-              ? { ...item, quantity: item.quantity + quantity }
-              : item,
+            item.productId === productId ? { ...item, quantity } : item,
           ),
-        }
-      }
-      return { items: [...state.items, { productId, quantity }] }
-    })
-  },
+        }))
+      },
 
-  setQuantity: (productId, quantity) => {
-    if (!isValidProductId(productId) || !isValidQuantity(quantity)) return
+      removeItem: (productId) => {
+        if (!isValidProductId(productId)) return
 
-    set((state) => ({
-      items: state.items.map((item) =>
-        item.productId === productId ? { ...item, quantity } : item,
-      ),
-    }))
-  },
-
-  removeItem: (productId) => {
-    if (!isValidProductId(productId)) return
-
-    set((state) => ({
-      items: state.items.filter((item) => item.productId !== productId),
-    }))
-  },
-
-  clearCart: () => set({ items: [] }),
-}))
+        set((state) => ({
+          items: state.items.filter((item) => item.productId !== productId),
+        }))
+      },
+      clearCart: () => set({ items: [] }),
+    }),
+    {
+      name: 'cart-store',
+      partialize: (state) => ({ items: state.items }),
+      merge: (persisted, current) => ({
+        ...current,
+        items: normalizeItems(
+          (persisted as { state?: { items?: unknown } } | undefined)?.state
+            ?.items,
+        ),
+      }),
+    },
+  ),
+)
