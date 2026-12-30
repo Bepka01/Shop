@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { immer } from 'zustand/middleware/immer'
 
 import type { CartProduct } from '@/types'
 
@@ -24,44 +25,48 @@ export const selectItemQuantity =
   (state: Props): number =>
     state.items.find((item) => item.productId === productId)?.quantity ?? 0
 
-export const useCartStore = create<Props>((set) => ({
-  items: [],
+export const useCartStore = create<Props>()(
+  immer((set) => ({
+    items: [],
 
-  addItem: (productId, quantity = 1) => {
-    if (!isValidProductId(productId) || !isValidQuantity(quantity)) return
+    addItem: (productId, quantity = 1) => {
+      if (!isValidProductId(productId) || !isValidQuantity(quantity)) return
 
-    set((state) => {
-      const existing = state.items.find((item) => item.productId === productId)
-      if (existing) {
-        return {
-          items: state.items.map((item) =>
-            item.productId === productId
-              ? { ...item, quantity: item.quantity + quantity }
-              : item,
-          ),
+      set((state) => {
+        const existing = state.items.find(
+          (item) => item.productId === productId,
+        )
+        if (existing) {
+          existing.quantity += quantity
+        } else {
+          state.items.push({ productId, quantity })
         }
-      }
-      return { items: [...state.items, { productId, quantity }] }
-    })
-  },
+      })
+    },
 
-  setQuantity: (productId, quantity) => {
-    if (!isValidProductId(productId) || !isValidQuantity(quantity)) return
+    setQuantity: (productId, quantity) => {
+      if (!isValidProductId(productId) || !isValidQuantity(quantity)) return
 
-    set((state) => ({
-      items: state.items.map((item) =>
-        item.productId === productId ? { ...item, quantity } : item,
-      ),
-    }))
-  },
+      set((state) => {
+        const item = state.items.find((item) => item.productId === productId)
+        if (item) item.quantity = quantity
+      })
+    },
 
-  removeItem: (productId) => {
-    if (!isValidProductId(productId)) return
+    removeItem: (productId) => {
+      if (!isValidProductId(productId)) return
 
-    set((state) => ({
-      items: state.items.filter((item) => item.productId !== productId),
-    }))
-  },
+      set((state) => {
+        const index = state.items.findIndex(
+          (item) => item.productId === productId,
+        )
+        if (index !== -1) state.items.splice(index, 1)
+      })
+    },
 
-  clearCart: () => set({ items: [] }),
-}))
+    clearCart: () =>
+      set((state) => {
+        state.items = []
+      }),
+  })),
+)
