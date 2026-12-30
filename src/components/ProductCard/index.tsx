@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom'
 import fallbackImage from '../../assets/product-placeholder.jpeg'
 import { Button } from '../ui/Button'
 import style from './style.module.scss'
-
 const priceFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
