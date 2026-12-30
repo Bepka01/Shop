@@ -104,8 +104,11 @@ export const useCartStore = create<Props>()(
       merge: (persisted, current) => ({
         ...current,
         items: normalizeItems(
-          (persisted as { state?: { items?: unknown } } | undefined)?.state
-            ?.items,
+          typeof persisted === 'object' &&
+            persisted !== null &&
+            'items' in persisted
+            ? persisted.items
+            : undefined,
         ),
       }),
     },
