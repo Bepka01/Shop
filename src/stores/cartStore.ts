@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { immer } from 'zustand/middleware/immer'
 
 import type { CartProduct } from '@/types'
 
@@ -54,7 +55,7 @@ export const selectItemQuantity =
 
 export const useCartStore = create<Props>()(
   persist(
-    (set) => ({
+    immer((set) => ({
       items: [],
 
       addItem: (productId, quantity = 1) => {
@@ -65,37 +66,38 @@ export const useCartStore = create<Props>()(
             (item) => item.productId === productId,
           )
           if (existing) {
-            return {
-              items: state.items.map((item) =>
-                item.productId === productId
-                  ? { ...item, quantity: item.quantity + quantity }
-                  : item,
-              ),
-            }
+            existing.quantity += quantity
+          } else {
+            state.items.push({ productId, quantity })
           }
-          return { items: [...state.items, { productId, quantity }] }
         })
       },
 
       setQuantity: (productId, quantity) => {
         if (!isValidProductId(productId) || !isValidQuantity(quantity)) return
 
-        set((state) => ({
-          items: state.items.map((item) =>
-            item.productId === productId ? { ...item, quantity } : item,
-          ),
-        }))
+        set((state) => {
+          const item = state.items.find((item) => item.productId === productId)
+          if (item) item.quantity = quantity
+        })
       },
 
       removeItem: (productId) => {
         if (!isValidProductId(productId)) return
 
-        set((state) => ({
-          items: state.items.filter((item) => item.productId !== productId),
-        }))
+        set((state) => {
+          const index = state.items.findIndex(
+            (item) => item.productId === productId,
+          )
+          if (index !== -1) state.items.splice(index, 1)
+        })
       },
-      clearCart: () => set({ items: [] }),
-    }),
+
+      clearCart: () =>
+        set((state) => {
+          state.items = []
+        }),
+    })),
     {
       name: 'cart-store',
       partialize: (state) => ({ items: state.items }),
