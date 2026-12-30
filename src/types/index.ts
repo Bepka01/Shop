@@ -1,6 +1,6 @@
 export type { Product } from '../schemas/product.schema'
 export type { ApiErrorType } from './ApiError'
 export type { AuthResponse, LoginCredentials } from './auth/auth'
-export type { CartType } from './cart/cart'
+export type { CartProduct, CartType } from './cart/cart'
 export type { IDataResponse } from './services/common'
 export type { User } from './user/user'
