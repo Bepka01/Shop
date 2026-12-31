@@ -4,6 +4,7 @@ import { useCounter } from 'usehooks-ts'
 
 import { getProductById } from '@/api'
 import { ROUTES } from '@/app/routes'
+import { useCartFeedback } from '@/hooks/useCartFeedback'
 import { useFetch } from '@/hooks/useFetch'
 import type { Product } from '@/types'
 
@@ -36,6 +37,7 @@ export const ProductDetails: FC<Props> = ({ id }) => {
   const isImageFailed = Boolean(
     product?.image && failedImageSrc === product.image,
   )
+  const { addToCart, isAdded } = useCartFeedback(300)
 
   const breadcrumbs = useMemo<BreadcrumbItem[]>(() => {
     const items: BreadcrumbItem[] = [
@@ -132,7 +134,12 @@ export const ProductDetails: FC<Props> = ({ id }) => {
                     </Button>
                   </div>
 
-                  <button type="button" className={style.addButton}>
+                  <button
+                    onClick={() => addToCart(id, count)}
+                    type="button"
+                    className={style.addButton}
+                    disabled={isAdded}
+                  >
                     {t('product.addToCart')}
                   </button>
                 </div>
