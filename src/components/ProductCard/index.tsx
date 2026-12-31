@@ -2,6 +2,8 @@ import { type FC, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
+import { useCartFeedback } from '@/hooks/useCartFeedback'
+
 import fallbackImage from '../../assets/product-placeholder.jpeg'
 import { Button } from '../ui/Button'
 import style from './style.module.scss'
@@ -29,7 +31,7 @@ export const ProductCard: FC<Props> = ({
   const { t } = useTranslation()
   const [imageFailed, setImageFailed] = useState(false)
   const showImage = Boolean(image) && !imageFailed
-
+  const { addToCart, isAdded } = useCartFeedback(300)
   return (
     <li className={style.card}>
       <Link className={style.link} to={`/products/${id}`}>
@@ -66,7 +68,8 @@ export const ProductCard: FC<Props> = ({
         <Button
           type="button"
           className={style.cartButton}
-          disabled
+          onClick={() => addToCart(id, 1)}
+          disabled={isAdded}
           unstyled
           aria-label={t('catalog.addToCart')}
           title={t('catalog.addToCart')}
